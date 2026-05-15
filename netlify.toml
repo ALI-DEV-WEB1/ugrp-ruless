@@ -1,0 +1,69 @@
+# Underground RP — Netlify configuration
+
+[build]
+  publish    = "."
+  functions  = "netlify/functions"
+
+# Pretty URLs / no build step needed for this static site
+[[redirects]]
+  from = "/api/*"
+  to   = "/.netlify/functions/:splat"
+  status = 200
+
+# OAuth2 callbacks — these pretty URLs route to serverless functions.
+# Discord redirects to /auth/discord after the user authorises.
+# Steam  redirects to /auth/steam  after the user logs in.
+[[redirects]]
+  from = "/auth/discord"
+  to   = "/.netlify/functions/auth-discord"
+  status = 200
+
+[[redirects]]
+  from = "/auth/steam"
+  to   = "/.netlify/functions/auth-steam"
+  status = 200
+
+[[redirects]]
+  from = "/auth/email"
+  to   = "/.netlify/functions/auth-email"
+  status = 200
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+    Permissions-Policy     = "geolocation=(), microphone=(), camera=()"
+    # CSP: strict but allows Google Fonts the site depends on
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com https://avatars.steamstatic.com https://steamcdn-a.akamaihd.net; connect-src 'self' https://discord.com https://steamcommunity.com https://api.steampowered.com; frame-ancestors 'none';"
+
+# Long cache for static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    # Short cache (5 min) + must-revalidate so admin/UI changes propagate
+    # quickly. The ?v= query string in index.html is the immediate cache-bust.
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+# index.html itself: never cache, so the cache-busting ?v= takes effect.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"

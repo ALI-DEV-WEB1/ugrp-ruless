@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050608">
+  <title>Underground RP — FiveM Server</title>
+  <meta name="description" content="Underground RP — Premium FiveM roleplay rules, multi-language rulebook, and 20-question readiness exam.">
+  <link rel="icon" href="assets/UG-logo.png">
+  <link rel="apple-touch-icon" href="assets/UG-logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+  <link rel="stylesheet" href="css/style.css?v=14">
+
+  <!-- =====================================================================
+       👇 DISCORD INVITE — REPLACE THE URL BELOW WITH YOUR REAL DISCORD LINK
+       Used in 2 places (Home hero + Server page). The variable below feeds
+       a tiny inline script so you only edit it once.
+       ===================================================================== -->
+  <meta name="ug-discord-invite" content="https://discord.gg/JmXTrESaff">
+
+  <!-- Optional dev-only admin code fallback (Netlify env vars override this). -->
+  <meta name="ug-dev-code" content="">
+  <!-- Optional dev-only staff code fallback (Netlify env var STAFF_CODE overrides this). -->
+  <meta name="ug-dev-staff-code" content="">
+
+  <!-- =====================================================================
+       DISCORD OAUTH2 — set your Discord Application Client ID here.
+       Get it from https://discord.com/developers/applications → your app → OAuth2.
+       Also add DISCORD_CLIENT_ID + DISCORD_CLIENT_SECRET + SITE_URL + SESSION_SECRET
+       in Netlify → Site settings → Environment variables.
+       ===================================================================== -->
+  <meta name="ug-discord-client-id" content="1504649313115181076">
+</head>
+<body>
+
+<!-- Boot loader -->
+<div class="boot" id="boot">
+  <div class="boot-inner">
+    <div class="boot-logo"><img src="assets/UG-logo.png" alt="Underground RP"></div>
+    <div class="boot-text" data-i18n="loader.booting">Booting up...</div>
+  </div>
+</div>
+
+<!-- Particle bg + grid overlay -->
+<canvas id="particles"></canvas>
+<div class="grid-overlay"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand clickable" data-page="home">
+      <div class="brand-logo"><img src="assets/UG-logo.png" alt=""></div>
+      <div class="brand-text"><span class="b1">UNDERGROUND</span> <span class="b2">RP</span></div>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a class="nav-link clickable" data-page="home"      data-i18n="nav.home">Home</a></li>
+        <li><a class="nav-link clickable" data-page="rules"     data-i18n="nav.rules">Rules</a></li>
+        <li><a class="nav-link clickable" data-page="safezones" data-i18n="nav.safezones">Safe Zones</a></li>
+        <li><a class="nav-link clickable" data-page="redzone"   data-i18n="nav.redzone">Red Zone</a></li>
+        <li><a class="nav-link clickable" data-page="limits"    data-i18n="nav.limits">Limits</a></li>
+        <li><a class="nav-link clickable" data-page="warns"     data-i18n="nav.warns">Warns</a></li>
+        <li><a class="nav-link clickable" data-page="about"     data-i18n="nav.about">Server</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <div class="lang-switch" role="tablist" aria-label="Language">
+        <button class="lang-btn clickable" data-lang-btn="ar">AR</button>
+        <button class="lang-btn clickable" data-lang-btn="en">EN</button>
+        <button class="lang-btn clickable" data-lang-btn="fr">FR</button>
+      </div>
+      <button class="menu-toggle clickable" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PAGES WRAPPER (only one .page is visible at a time) ============ -->
+<main class="pages">
+
+<!-- ============ PAGE: HOME ============ -->
+<section id="home" class="page hero" data-page="home">
+  <div class="hero-bg">
+    <img src="assets/UG-banner.png" alt="">
+  </div>
+  <div class="hero-inner">
+    <div class="hero-tag" data-i18n="hero.tagline">Welcome to the Underground</div>
+    <h1 class="hero-title">
+      <span class="h1" data-i18n="hero.title1">READ. </span>
+      <span class="h2" data-i18n="hero.title2">LEARN. </span>
+      <span class="h3" data-i18n="hero.title3">ROLEPLAY.</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero.sub">
+      Everything you need to become part of the Underground RP experience — rules, readiness check, and a full world waiting for you.
+    </p>
+    <div class="hero-cta">
+      <button class="btn clickable" data-page="rules">
+        <span data-i18n="hero.ctaRules">Browse Rules</span>
+      </button>
+      <!-- Professional Discord CTA -->
+      <a class="btn btn-discord clickable" id="discord-cta-home" href="https://discord.gg/JmXTrESaff" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.317 4.369A19.79 19.79 0 0 0 16.558 3.2a.07.07 0 0 0-.073.034c-.213.378-.444.872-.608 1.255a18.27 18.27 0 0 0-5.487 0 12.6 12.6 0 0 0-.617-1.255.073.073 0 0 0-.074-.034 19.736 19.736 0 0 0-3.759 1.169.067.067 0 0 0-.031.027C2.146 8.045 1.503 11.6 1.821 15.111a.082.082 0 0 0 .031.056 19.92 19.92 0 0 0 5.993 3.029.073.073 0 0 0 .079-.026c.462-.63.873-1.295 1.226-1.994a.072.072 0 0 0-.039-.1 13.114 13.114 0 0 1-1.872-.892.073.073 0 0 1-.007-.121c.126-.094.252-.192.372-.291a.07.07 0 0 1 .074-.01c3.927 1.793 8.18 1.793 12.061 0a.07.07 0 0 1 .075.009c.12.099.246.198.373.292a.073.073 0 0 1-.006.121c-.598.349-1.22.645-1.873.891a.073.073 0 0 0-.038.101c.36.698.772 1.363 1.225 1.993a.072.072 0 0 0 .079.027 19.86 19.86 0 0 0 6.002-3.029.073.073 0 0 0 .031-.055c.5-4.054-.838-7.583-3.548-10.715a.058.058 0 0 0-.03-.028zM8.02 13.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.955 2.418-2.157 2.418zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+        </svg>
+        <span data-i18n="hero.ctaDiscord">Join Discord</span>
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat reveal">
+        <div class="stat-n"><span data-count="88">0</span><span>+</span></div>
+        <div class="stat-label" data-i18n="stats.rules">Rules</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-n" data-count="3">0</div>
+        <div class="stat-label" data-i18n="stats.langs">Languages</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-n" data-count="20">0</div>
+        <div class="stat-label" data-i18n="stats.questions">Random Q's</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-n"><span data-count="100">0</span><span>%</span></div>
+        <div class="stat-label" data-i18n="stats.ready">Ready to Play</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: RULES ============ -->
+<section id="rules" class="page" data-page="rules">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">RULEBOOK · S3</div>
+      <h2 class="section-title"><span data-i18n="rules.heading">Server Rulebook</span></h2>
+      <p class="section-sub" data-i18n="rules.sub">
+        Every rule is detailed in Arabic, English and French. Read carefully before entering any scenario.
+      </p>
+    </div>
+
+    <div class="rules-toolbar reveal">
+      <div class="search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input id="rules-search" type="text" data-i18n-ph="rules.search" placeholder="Search rules...">
+      </div>
+      <!-- Tabs are now rendered dynamically from window.UG_DATA.categories -->
+      <div class="cat-tabs" id="cat-tabs"></div>
+    </div>
+
+    <div class="rules-grid" id="rules-grid"></div>
+  </div>
+</section>
+
+<!-- ============ PAGE: LIMITS (Robbery Limits + Open Cases) ============ -->
+<section id="limits" class="page" data-page="limits">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker" data-i18n="limits.kicker">SERVER POLICY</div>
+      <h2 class="section-title">
+        <span data-i18n="limits.heading">Limits</span>
+      </h2>
+      <p class="section-sub" data-i18n="limits.intro">
+        Server-wide caps on robberies and open cases. Respect them — exceeding these is grounds for a warn.
+      </p>
+    </div>
+
+    <div class="meta-grid limits-grid">
+      <div class="meta-card reveal">
+        <h3 data-i18n="limits.robTitle">ROBBERY LIMITS</h3>
+        <p class="meta-sub" data-i18n="limits.robSub">Minimum / maximum cops on duty · cooldown before the next attempt.</p>
+        <ul id="meta-robberies"></ul>
+      </div>
+      <div class="meta-card reveal">
+        <h3 data-i18n="limits.casesTitle">OPEN CASES</h3>
+        <p class="meta-sub" data-i18n="limits.casesSub">Maximum simultaneous active cases on the server, by side.</p>
+        <ul id="meta-cases"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: WARNS (Warn System) ============ -->
+<section id="warns" class="page" data-page="warns">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker" data-i18n="warns.kicker">DISCIPLINE</div>
+      <h2 class="section-title">
+        <span data-i18n="warns.heading">Warn System</span>
+      </h2>
+      <p class="section-sub" data-i18n="warns.intro">
+        How rule violations escalate. Repeat offenders climb the ladder — once you reach the top, there's no coming back.
+      </p>
+    </div>
+
+    <div class="meta-grid warns-grid">
+      <div class="meta-card reveal warns-card">
+        <h3 data-i18n="warns.title">WARN SYSTEM</h3>
+        <p class="meta-sub" data-i18n="warns.sub">Each step is the consequence of accumulating warns. Sanctions are non-negotiable.</p>
+        <ul id="meta-warns"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: SAFE ZONES ============ -->
+<section id="safezones" class="page" data-page="safezones">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker" data-i18n="safezones.kicker">PROTECTED AREAS</div>
+      <h2 class="section-title">
+        <span data-i18n="safezones.heading">Safe Zones</span>
+      </h2>
+      <p class="section-sub" data-i18n="safezones.intro">
+        Locations where combat, robbery, and provocations are forbidden. Tap a card to see the area in detail.
+      </p>
+    </div>
+
+    <div class="safezone-grid" id="safezone-grid"></div>
+
+    <!-- Empty state (shown when no safe zones are configured yet) -->
+    <div class="safezone-empty" id="safezone-empty" hidden>
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"
+              stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+      <p data-i18n="safezones.empty">No safe zones have been added yet. Check back soon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: RED ZONE ============
+     Unlike Safe Zones (a gallery of many places), the Red Zone is a single
+     designated combat area. So this page is built around ONE large hero
+     image with the zone's name and description below it. The image fills
+     the screen width up to a generous cap so the user really sees the map. -->
+<section id="redzone" class="page" data-page="redzone">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker red-kicker" data-i18n="redzone.kicker">HOSTILE AREA</div>
+      <h2 class="section-title red-title">
+        <span data-i18n="redzone.heading">Red Zone</span>
+      </h2>
+      <p class="section-sub" data-i18n="redzone.intro">
+        Combat is freely permitted inside this area. Enter at your own risk — there are no protections.
+      </p>
+    </div>
+
+    <!-- The actual zone card: hero image + name + description.
+         If the admin hasn't uploaded a photo yet, an empty-state shows. -->
+    <div class="redzone-wrap reveal" id="redzone-wrap"></div>
+  </div>
+</section>
+
+<!-- ============ PAGE: EXAM ============ -->
+<section id="exam" class="page" data-page="exam">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">READINESS CHECK</div>
+      <h2 class="section-title"><span data-i18n="exam.heading">RP Readiness Exam</span></h2>
+      <p class="section-sub" data-i18n="exam.intro">
+        20 random questions · 10 minute timer · Pass at 70%+. Hit start when you're ready.
+      </p>
+    </div>
+
+    <!-- Intro card -->
+    <div class="exam-card reveal" id="exam-intro-card">
+      <div class="exam-intro">
+        <div style="font-family: var(--f-display); font-size: 80px; line-height: 1; margin-bottom: 16px;
+                    background: linear-gradient(180deg, #fff, var(--neon));
+                    -webkit-background-clip: text; background-clip: text; color: transparent;">20</div>
+        <div style="font-family: var(--f-mono); letter-spacing: 4px; color: var(--text-2);
+                    text-transform: uppercase; font-size: 12px; margin-bottom: 32px;">
+          RANDOM QUESTIONS · 10 MIN · 70% TO PASS
+        </div>
+        <button class="btn clickable" id="exam-start">
+          <span data-i18n="exam.start">Start Exam</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip-rtl">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Runner -->
+    <div class="exam-card" id="exam-runner" style="display:none">
+      <div class="exam-bar">
+        <div class="exam-stat">
+          <span data-i18n="exam.question">Question</span>
+          <b><span id="exam-q-current">1</span></b>
+          <span data-i18n="exam.of">of</span>
+          <b><span id="exam-q-total">20</span></b>
+        </div>
+        <div class="exam-progress"><div class="exam-progress-fill" id="exam-progress-fill"></div></div>
+        <div class="exam-stat exam-timer" id="exam-timer">
+          <span data-i18n="exam.timeLeft">Time Left</span>
+          <b><span id="exam-timer-val">10:00</span></b>
+        </div>
+      </div>
+
+      <h3 class="exam-q" id="exam-q-text">—</h3>
+      <div class="exam-options" id="exam-options"></div>
+
+      <div class="exam-foot">
+        <button class="btn btn-ghost btn-sm clickable" id="exam-prev">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="flip-rtl">
+            <path d="M19 12H5M11 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>—</span>
+        </button>
+        <button class="btn clickable" id="exam-next">
+          <span data-i18n="exam.next">Next</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="flip-rtl">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="exam-card" id="exam-result" style="display:none">
+      <div class="exam-result">
+        <div class="score-ring">
+          <svg width="220" height="220" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="gradPass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%"  stop-color="#00ffa3"/>
+                <stop offset="100%" stop-color="#00e5ff"/>
+              </linearGradient>
+              <linearGradient id="gradFail" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%"  stop-color="#ff3b5c"/>
+                <stop offset="100%" stop-color="#ff9d00"/>
+              </linearGradient>
+            </defs>
+            <circle cx="110" cy="110" r="90" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="none"/>
+            <circle id="score-ring-fg" cx="110" cy="110" r="90" stroke="url(#gradPass)" stroke-width="12" fill="none"
+                    stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="565.5"
+                    style="transition: stroke-dashoffset 1.5s ease;"/>
+            <text id="score-ring-text" x="110" y="125" text-anchor="middle" transform="rotate(90 110 110)">0%</text>
+          </svg>
+        </div>
+        <div class="verdict" id="exam-verdict">—</div>
+        <div class="sub" id="exam-score-detail">—</div>
+        <div class="exam-cta">
+          <button class="btn clickable" id="exam-retry">
+            <span data-i18n="exam.retry">Try Again</span>
+          </button>
+          <button class="btn btn-ghost clickable" id="exam-review-toggle">
+            <span data-i18n="exam.review">Review Answers</span>
+          </button>
+        </div>
+        <div class="review-list" id="exam-review" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: ABOUT / SERVER ============ -->
+<section id="about" class="page" data-page="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">THE EXPERIENCE</div>
+      <h2 class="section-title">UNDERGROUND <span>UNFOLDS</span></h2>
+      <p class="section-sub">
+        From street races at dawn to high-stakes bank heists at midnight — Underground RP is a fully realized
+        FiveM world where every choice matters and every character has a story to live.
+      </p>
+    </div>
+
+    <!-- Discord highlight card -->
+    <div class="discord-card reveal">
+      <div class="discord-card-glow"></div>
+      <div class="discord-card-icon">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.317 4.369A19.79 19.79 0 0 0 16.558 3.2a.07.07 0 0 0-.073.034c-.213.378-.444.872-.608 1.255a18.27 18.27 0 0 0-5.487 0 12.6 12.6 0 0 0-.617-1.255.073.073 0 0 0-.074-.034 19.736 19.736 0 0 0-3.759 1.169.067.067 0 0 0-.031.027C2.146 8.045 1.503 11.6 1.821 15.111a.082.082 0 0 0 .031.056 19.92 19.92 0 0 0 5.993 3.029.073.073 0 0 0 .079-.026c.462-.63.873-1.295 1.226-1.994a.072.072 0 0 0-.039-.1 13.114 13.114 0 0 1-1.872-.892.073.073 0 0 1-.007-.121c.126-.094.252-.192.372-.291a.07.07 0 0 1 .074-.01c3.927 1.793 8.18 1.793 12.061 0a.07.07 0 0 1 .075.009c.12.099.246.198.373.292a.073.073 0 0 1-.006.121c-.598.349-1.22.645-1.873.891a.073.073 0 0 0-.038.101c.36.698.772 1.363 1.225 1.993a.072.072 0 0 0 .079.027 19.86 19.86 0 0 0 6.002-3.029.073.073 0 0 0 .031-.055c.5-4.054-.838-7.583-3.548-10.715a.058.058 0 0 0-.03-.028zM8.02 13.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.955 2.418-2.157 2.418zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+        </svg>
+      </div>
+      <div class="discord-card-body">
+        <div class="discord-card-kicker">JOIN THE COMMUNITY</div>
+        <h3 class="discord-card-title" data-i18n="discord.title">Underground RP Discord</h3>
+        <p class="discord-card-sub" data-i18n="discord.sub">
+          News, applications, support tickets, and the heartbeat of the city — everything happens on our Discord. Hop in to talk to the team and the community.
+        </p>
+        <a class="btn btn-discord clickable" id="discord-cta-server" href="https://discord.gg/JmXTrESaff" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.369A19.79 19.79 0 0 0 16.558 3.2a.07.07 0 0 0-.073.034c-.213.378-.444.872-.608 1.255a18.27 18.27 0 0 0-5.487 0 12.6 12.6 0 0 0-.617-1.255.073.073 0 0 0-.074-.034 19.736 19.736 0 0 0-3.759 1.169.067.067 0 0 0-.031.027C2.146 8.045 1.503 11.6 1.821 15.111a.082.082 0 0 0 .031.056 19.92 19.92 0 0 0 5.993 3.029.073.073 0 0 0 .079-.026c.462-.63.873-1.295 1.226-1.994a.072.072 0 0 0-.039-.1 13.114 13.114 0 0 1-1.872-.892.073.073 0 0 1-.007-.121c.126-.094.252-.192.372-.291a.07.07 0 0 1 .074-.01c3.927 1.793 8.18 1.793 12.061 0a.07.07 0 0 1 .075.009c.12.099.246.198.373.292a.073.073 0 0 1-.006.121c-.598.349-1.22.645-1.873.891a.073.073 0 0 0-.038.101c.36.698.772 1.363 1.225 1.993a.072.072 0 0 0 .079.027 19.86 19.86 0 0 0 6.002-3.029.073.073 0 0 0 .031-.055c.5-4.054-.838-7.583-3.548-10.715a.058.058 0 0 0-.03-.028zM8.02 13.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.955 2.418-2.157 2.418zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span data-i18n="discord.cta">Join Our Discord</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-card reveal">
+        <h3>WHY UNDERGROUND</h3>
+        <p style="color: var(--text-1); line-height: 1.7; font-size: 15px;">
+          A serious roleplay server engineered for players who treat their characters with the weight of
+          real life. Every rule below is built to protect that immersion. Strict enforcement, fair admins,
+          and a community that knows the difference between playing a game and living a story.
+        </p>
+      </div>
+      <div class="meta-card reveal">
+        <h3>YOUR JOURNEY</h3>
+        <ul style="list-style: none;">
+          <li><span>1.</span><b style="color:var(--neon)">Read the rules</b></li>
+          <li><span>2.</span><b style="color:var(--neon)">Pass the exam (70%+)</b></li>
+          <li><span>3.</span><b style="color:var(--neon)">Choose your character</b></li>
+          <li><span>4.</span><b style="color:var(--neon)">Enter the city</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <img src="assets/UG-logo.png" alt="">
+        <h3>UNDERGROUND <span class="y">RP</span></h3>
+      </div>
+      <p data-i18n="footer.tagline">Underground RP — FiveM, on a different level.</p>
+    </div>
+    <div style="text-align: end;">
+      <div style="font-family: var(--f-mono); font-size: 11px; letter-spacing: 3px; color: var(--text-3); margin-bottom: 12px;">SEASON 3</div>
+      <div style="font-family: var(--f-display); font-size: 48px; letter-spacing: 4px;
+                  background: linear-gradient(135deg, var(--neon), var(--amber));
+                  -webkit-background-clip: text; background-clip: text; color: transparent;">S3 // LIVE</div>
+    </div>
+  </div>
+  <div class="footer-inner footer-bottom">
+    <div data-i18n="footer.copyright">© 2026 Underground RP. All rights reserved.</div>
+    <!-- Restricted-access entry points (right side of footer).
+         These are the ONLY places on the site where the Admin Panel and
+         the Staff Menu (which gates the exam) can be opened. -->
+    <div class="footer-access">
+      <button class="footer-access-btn clickable" id="staff-link-home" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2l3 6 6.5 1-4.7 4.6 1.1 6.4L12 17l-5.9 3 1.1-6.4L2.5 9 9 8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="nav.staff">Staff Menu</span>
+      </button>
+      <button class="footer-access-btn clickable" id="admin-link" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="nav.admin">Admin Menu</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ ADMIN LOGIN MODAL ============ -->
+<div class="modal-bg" id="admin-login-modal">
+  <div class="modal">
+    <button class="modal-x clickable" data-close-modal aria-label="Close">✕</button>
+    <h2 data-i18n="admin.login">Sign In</h2>
+    <p class="sub" data-i18n="admin.title">Admin Panel</p>
+    <form id="admin-login-form">
+      <label data-i18n="admin.code">Admin Code</label>
+      <input type="password" id="admin-code-input" autocomplete="off" required>
+      <div class="modal-err" id="admin-err"></div>
+      <button class="btn clickable" type="submit" style="width:100%; justify-content:center">
+        <span data-i18n="admin.enter">Enter</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ ADMIN PANEL ============ -->
+<div class="admin-panel" id="admin-panel">
+  <div class="admin-head">
+    <h1 data-i18n="admin.title">Admin Panel</h1>
+    <div style="display:flex; gap:8px; flex-wrap:wrap">
+      <button class="btn btn-sm clickable" id="admin-add-cat">
+        <span data-i18n="admin.addCat">+ Category</span>
+      </button>
+      <button class="btn btn-sm clickable" id="admin-add">
+        <span data-i18n="admin.addRule">+ Rule</span>
+      </button>
+      <button class="btn btn-sm clickable" id="admin-add-q">
+        <span data-i18n="admin.addQuestion">+ Exam Question</span>
+      </button>
+      <button class="btn btn-sm clickable" id="admin-add-sz">
+        <span data-i18n="admin.addSafeZone">+ Safe Zone</span>
+      </button>
+      <button class="btn btn-ghost btn-sm clickable" id="admin-logout">
+        <span data-i18n="admin.logout">Sign Out</span>
+      </button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <!-- Categories section -->
+    <section class="admin-section">
+      <h2 class="admin-section-title">
+        <span data-i18n="admin.catsTitle">Categories</span>
+        <small data-i18n="admin.catsHint">Create rule categories like "Police Rules", "Mafia Rules", etc.</small>
+      </h2>
+      <div id="admin-cats-list"></div>
+    </section>
+
+    <!-- Rules section -->
+    <section class="admin-section">
+      <h2 class="admin-section-title">
+        <span data-i18n="admin.rulesTitle">Rules</span>
+        <small data-i18n="admin.rulesHint">Click a category chip to filter, or use the search box.</small>
+      </h2>
+      <div class="admin-rules-toolbar">
+        <div class="search">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="admin-rules-search" type="text" data-i18n-ph="admin.searchRules" placeholder="Search rules in admin...">
+        </div>
+        <div class="cat-tabs" id="admin-cat-filter"></div>
+      </div>
+      <div id="admin-rules-list"></div>
+    </section>
+
+    <!-- Exam Questions section -->
+    <section class="admin-section">
+      <h2 class="admin-section-title">
+        <span data-i18n="admin.qTitle">Exam Questions</span>
+        <small data-i18n="admin.qHint">Write the questions that will appear in the staff exam. The exam picks 20 of them at random each session.</small>
+      </h2>
+      <div class="admin-rules-toolbar">
+        <div class="search">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="admin-q-search" type="text" data-i18n-ph="admin.searchQuestions" placeholder="Search questions...">
+        </div>
+      </div>
+      <div id="admin-q-list"></div>
+    </section>
+
+    <!-- Safe Zones section -->
+    <section class="admin-section">
+      <h2 class="admin-section-title">
+        <span data-i18n="admin.szTitle">Safe Zones</span>
+        <small data-i18n="admin.szHint">Add the locations where combat is forbidden. Each zone can have a photo, a name, and a short description in all three languages.</small>
+      </h2>
+      <!-- Inline toolbar so add/clear actions are right next to the list -->
+      <div class="admin-sz-toolbar">
+        <div class="admin-sz-count" id="admin-sz-count" aria-live="polite">0</div>
+        <div class="admin-sz-toolbar-actions">
+          <button class="btn btn-sm clickable" id="admin-add-sz-2" type="button">
+            <span data-i18n="admin.addSafeZone">+ Safe Zone</span>
+          </button>
+          <button class="btn btn-sm btn-ghost clickable" id="admin-clear-sz" type="button">
+            <span data-i18n="admin.szClearAll">Delete All</span>
+          </button>
+        </div>
+      </div>
+      <div class="admin-rules-toolbar">
+        <div class="search">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="admin-sz-search" type="text" data-i18n-ph="admin.searchSafeZones" placeholder="Search safe zones...">
+        </div>
+      </div>
+      <div id="admin-sz-list"></div>
+    </section>
+
+    <!-- Red Zone section (single zone — one big image) -->
+    <section class="admin-section">
+      <h2 class="admin-section-title">
+        <span data-i18n="admin.rzTitle">Red Zone</span>
+        <small data-i18n="admin.rzHint">The single designated combat area. Upload one large map photo, set the name and an optional description in all three languages.</small>
+      </h2>
+      <div id="admin-rz-editor"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ CATEGORY EDIT MODAL ============ -->
+<div class="modal-bg" id="cat-edit-modal">
+  <div class="modal">
+    <button class="modal-x clickable" data-close-modal aria-label="Close">✕</button>
+    <h2 id="cat-edit-title" data-i18n="admin.newCat">New Category</h2>
+    <p class="sub" data-i18n="admin.catLabelHint">Give it a name your members will see in the Rules page (e.g., "Police Rules", "Mafia Rules").</p>
+    <form id="cat-edit-form">
+      <label data-i18n="admin.catLabel">Category Name</label>
+      <input type="text" id="cat-edit-label" required maxlength="60" placeholder="Police Rules">
+      <div class="modal-err" id="cat-edit-err"></div>
+      <div style="display:flex; gap:8px">
+        <button class="btn clickable" type="submit" style="flex:1; justify-content:center">
+          <span data-i18n="admin.save">Save</span>
+        </button>
+        <button class="btn btn-ghost clickable" type="button" data-close-modal style="flex:1; justify-content:center">
+          <span data-i18n="admin.cancel">Cancel</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ SAFE ZONE LIGHTBOX MODAL ============ -->
+<div class="modal-bg sz-lightbox-bg" id="sz-lightbox">
+  <div class="sz-lightbox-inner">
+    <button class="sz-lightbox-close clickable" data-close-modal aria-label="Close">✕</button>
+    <img id="sz-lightbox-img" alt="" src="">
+    <div class="sz-lightbox-caption" id="sz-lightbox-caption"></div>
+  </div>
+</div>
+
+<!-- ============ STAFF LOGIN MODAL ============ -->
+<div class="modal-bg" id="staff-login-modal">
+  <div class="modal">
+    <button class="modal-x clickable" data-close-modal aria-label="Close">✕</button>
+    <h2 data-i18n="staff.login">Staff Sign In</h2>
+    <p class="sub" data-i18n="staff.title">Staff Menu</p>
+    <form id="staff-login-form">
+      <label data-i18n="staff.code">Staff Code</label>
+      <input type="password" id="staff-code-input" autocomplete="off" required>
+      <div class="modal-err" id="staff-err"></div>
+      <button class="btn clickable" type="submit" style="width:100%; justify-content:center">
+        <span data-i18n="staff.enter">Enter</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ STAFF PANEL ============ -->
+<div class="admin-panel staff-panel" id="staff-panel">
+  <div class="admin-head">
+    <h1 data-i18n="staff.title">Staff Menu</h1>
+    <div style="display:flex; gap:8px; flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm clickable" id="staff-logout">
+        <span data-i18n="staff.logout">Sign Out</span>
+      </button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div style="width:100%">
+      <div class="staff-welcome">
+        <h2 data-i18n="staff.welcome">Welcome, Staff</h2>
+        <p data-i18n="staff.welcomeHint">Tools that are gated behind the staff code live here.</p>
+      </div>
+      <div class="staff-tools">
+        <button class="staff-tool clickable" id="staff-open-exam" type="button">
+          <div class="staff-tool-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 2h6l5 5v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M14 2v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9 13l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="staff-tool-text">
+            <h3 data-i18n="staff.examTitle">RP Readiness Exam</h3>
+            <p data-i18n="staff.examDesc">Start the 20-question readiness exam (10 min · 70% to pass).</p>
+          </div>
+          <span class="staff-tool-cta">
+            <span data-i18n="staff.startExam">Start Exam</span>
+            <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Scripts — auth.js MUST be first so the login gate runs before anything else -->
+<script src="js/auth.js?v=14"></script>
+<script src="js/data.js?v=14"></script>
+<script src="js/i18n.js?v=14"></script>
+<script src="js/quiz.js?v=14"></script>
+<script src="js/admin.js?v=14"></script>
+<script src="js/staff.js?v=14"></script>
+<script src="js/app.js?v=14"></script>
+
+</body>
+</html>

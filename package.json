@@ -1,0 +1,16 @@
+{
+  "name": "underground-rp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Underground RP — premium FiveM rulebook & readiness exam.",
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
